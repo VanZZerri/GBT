@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FNAF 2 Premium Mod - Free Download</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .intro {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0f0f1a;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeOut 1s ease-in-out 2s forwards;
+        }
+        
+        .intro h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #ff6b6b, #ffa3a3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: pulse 1.5s infinite alternate;
+        }
+        
+        .intro p {
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            opacity: 0;
+            animation: fadeIn 1s ease-in-out 3s forwards;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #4e54c8, #8f94fb);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .game-image {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            margin: 2rem auto;
+            display: block;
+            transform: scale(0.95);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .game-image:hover {
+            transform: scale(1);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        .price-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .price-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .original-price {
+            font-size: 1.5rem;
+            text-decoration: line-through;
+            color: #ff6b6b;
+            display: inline-block;
+            margin-right: 1rem;
+        }
+        
+        .discounted-price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #4cd137;
+            display: inline-block;
+        }
+        
+        .description {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            line-height: 1.6;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 3.5s forwards;
+        }
+        
+        .download-section {
+            text-align: center;
+            margin: 3rem 0;
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 4s forwards;
+        }
+        
+        .countdown {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: #fbc531;
+        }
+        
+        .download-btn {
+            background: linear-gradient(90deg, #4e54c8, #8f94fb);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(78, 84, 200, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(78, 84, 200, 0.6);
+        }
+        
+        .download-btn:active {
+            transform: translateY(1px);
+        }
+        
+        .download-btn:disabled {
+            background: linear-gradient(90deg, #6c757d, #adb5bd);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .download-btn:disabled:hover {
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.7);
+            transform: scale(0);
+            animation: ripple 0.6s linear;
+            pointer-events: none;
+        }
+        
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; visibility: hidden; }
+        }
+        
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            transform: translateY(20px);
+            opacity: 0;
+        }
+        
+        .feature-card:nth-child(1) {
+            animation: fadeInUp 0.8s ease-out 4.5s forwards;
+        }
+        
+        .feature-card:nth-child(2) {
+            animation: fadeInUp 0.8s ease-out 5s forwards;
+        }
+        
+        .feature-card:nth-child(3) {
+            animation: fadeInUp 0.8s ease-out 5.5s forwards;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .feature-card h3 {
+            color: #8f94fb;
+            margin-bottom: 0.5rem;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1rem;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .original-price {
+                font-size: 1.2rem;
+            }
+            
+            .discounted-price {
+                font-size: 1.5rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="intro animate__animated animate__fadeIn">
+        <h1 class="animate__animated animate__pulse animate__infinite">FNAF 2 Premium Mod</h1>
+        <p>Loading exclusive content...</p>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1>Five Nights at Freddy's 2: Premium Mod</h1>
+            <p>Unlock all features for free - Limited time offer!</p>
+        </header>
+        
+        <img src="https://i.postimg.cc/dtWrm0mp/IMG-20250811-WA0061.jpg" alt="FNAF 2 Premium Mod" class="game-image animate__animated animate__fadeInUp">
+        
+        <div class="price-section animate__animated animate__fadeInUp">
+            <span class="original-price">RP.41.000</span>
+            <span class="discounted-price">FREE</span>
+        </div>
+        
+        <div class="description">
+            <h2>About This Premium Mod</h2>
+            <p>Get the complete Five Nights at Freddy's 2 experience with our exclusive premium mod. This version unlocks all characters, removes ads, and gives you unlimited power to survive all nights. Normally priced at RP.41.000, we're offering this incredible mod for free for a limited time only!</p>
+            <p>This mod includes:</p>
+            <ul style="margin-top: 1rem; margin-left: 1.5rem;">
+                <li>All animatronics unlocked from the start</li>
+                <li>No advertisements</li>
+                <li>Unlimited power supply</li>
+                <li>Exclusive custom night options</li>
+                <li>Premium support and updates</li>
+            </ul>
+        </div>
+        
+        <div class="features">
+            <div class="feature-card">
+                <h3>All Characters Unlocked</h3>
+                <p>Access all animatronics including the secret ones without completing the game.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Ad-Free Experience</h3>
+                <p>Enjoy the game without any interruptions from advertisements.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Unlimited Power</h3>
+                <p>Your power supply never runs out, giving you complete control.</p>
+            </div>
+        </div>
+        
+        <div class="download-section">
+            <div class="countdown" id="countdown">Waiting for download time...</div>
+            <button class="download-btn" id="downloadBtn" disabled>Access Download</button>
+        </div>
+        
+        <footer>
+            <p>© 2025 FNAF 2 Mods | This is not an official product | For educational purposes only</p>
+        </footer>
+    </div>
+
+    <script>
+        // Ripple effect for button
+        document.getElementById('downloadBtn').addEventListener('click', function(e) {
+            if (!this.disabled) {
+                // Create ripple element
+                const ripple = document.createElement('span');
+                ripple.classList.add('ripple');
+                
+                // Position the ripple
+                this.appendChild(ripple);
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.width = ripple.style.height = `${size}px`;
+                ripple.style.left = `${e.clientX - rect.left - size/2}px`;
+                ripple.style.top = `${e.clientY - rect.top - size/2}px`;
+                
+                // Remove ripple after animation
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+                
+                // Redirect after ripple animation
+                setTimeout(() => {
+                    window.location.href = 'https://five-nights-at-freddys-2.id.uptodown.com/android/download';
+                }, 300);
+            }
+        });
+        
+        // Countdown timer
+        function updateCountdown() {
+            const now = new Date();
+            const targetTime = new Date();
+            
+            // Set target time to 12:50 PM
+            targetTime.setHours(12, 50, 0, 0);
+            
+            // If it's already past 12:50 PM today, set for tomorrow
+            if (now > targetTime) {
+                targetTime.setDate(targetTime.getDate() + 1);
+            }
+            
+            const diff = targetTime - now;
+            
+            if (diff <= 0) {
+                // Time has arrived
+                document.getElementById('countdown').textContent = 'Download available now!';
+                document.getElementById('downloadBtn').disabled = false;
+                return;
+            }
+            
+            // Calculate hours, minutes, seconds
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('countdown').textContent = `Download will be available in: ${hours}h ${minutes}m ${seconds}s`;
+            document.getElementById('downloadBtn').disabled = true;
+        }
+        
+        // Update countdown every second
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
