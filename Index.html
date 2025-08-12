@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>By Danz Barcode</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --primary-dark: #564FD9;
+            --secondary: #FF6584;
+            --light: #F9FAFF;
+            --dark: #2D3748;
+            --gray: #718096;
+            --light-gray: #E2E8F0;
+            --success: #48BB78;
+            --error: #F56565;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7ff, #e3e9ff);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            transform-origin: top center;
+            animation: scaleIn 0.6s ease-out;
+        }
+        
+        @keyframes scaleIn {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .logo {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+            letter-spacing: -1px;
+            text-shadow: 0 2px 10px rgba(108, 99, 255, 0.2);
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .scanner-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(108, 99, 255, 0.15);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            transition: var(--transition);
+            transform: translateY(0);
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .scanner-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+        
+        .upload-area {
+            border: 2px dashed var(--light-gray);
+            border-radius: 16px;
+            padding: 3rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+            background: #fafbff;
+        }
+        
+        .upload-area:hover {
+            border-color: var(--primary);
+            background: rgba(108, 99, 255, 0.03);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(108, 99, 255, 0.1);
+        }
+        
+        .upload-area.active {
+            border-color: var(--success);
+            background: rgba(72, 187, 120, 0.05);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(72, 187, 120, 0.2); }
+            70% { box-shadow: 0 0 0 15px rgba(72, 187, 120, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(72, 187, 120, 0); }
+        }
+        
+        .upload-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            transition: var(--transition);
+            filter: drop-shadow(0 5px 5px rgba(108, 99, 255, 0.2));
+        }
+        
+        .upload-text {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .upload-hint {
+            color: var(--gray);
+            font-size: 1rem;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        #fileInput {
+            display: none;
+        }
+        
+        .preview-container {
+            display: none;
+            margin: 2rem auto 0;
+            text-align: center;
+            max-width: 100%;
+            animation: slideUp 0.5s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        #imagePreview {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 12px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem 2.2rem;
+            border-radius: 14px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            box-shadow: 0 8px 20px rgba(108, 99, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(108, 99, 255, 0.4);
+        }
+        
+        .btn:active {
+            transform: translateY(2px);
+        }
+        
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.4), transparent);
+            transform: translateX(-100%);
+            transition: 0.6s;
+        }
+        
+        .btn:hover::after {
+            transform: translateX(100%);
+        }
+        
+        .btn-scan {
+            display: none;
+            margin: 1.5rem auto 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            min-width: 220px;
+            font-size: 1.1rem;
+            padding: 1.1rem 2.5rem;
+        }
+        
+        .result-container {
+            display: none;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(108, 99, 255, 0.15);
+            padding: 2.5rem;
+            margin-top: 2rem;
+            text-align: center;
+            animation: slideUp 0.6s ease-out;
+            border: none;
+            position: relative;
+        }
+        
+        .result-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--success), #38A169);
+        }
+        
+        .result-title {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
+        
+        .barcode-value {
+            font-size: 1.4rem;
+            font-family: 'Courier New', monospace;
+            background: rgba(108, 99, 255, 0.1);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            display: inline-block;
+            margin: 1.5rem 0;
+            color: var(--primary-dark);
+            font-weight: 700;
+            border: 2px dashed var(--primary);
+            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.1);
+            word-break: break-all;
+            max-width: 100%;
+            overflow-wrap: break-word;
+        }
+        
+        .btn-visit {
+            background: linear-gradient(135deg, var(--success), #38A169);
+            box-shadow: 0 8px 20px rgba(72, 187, 120, 0.3);
+            min-width: 240px;
+            font-size: 1.1rem;
+            padding: 1.1rem 2.5rem;
+            margin-top: 1rem;
+        }
+        
+        .btn-visit:hover {
+            background: linear-gradient(135deg, #38A169, var(--success));
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid rgba(108, 99, 255, 0.1);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1.2s linear infinite;
+            margin: 0 auto 1.5rem;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .error-message {
+            color: var(--error);
+            margin-top: 1.5rem;
+            display: none;
+            background: rgba(245, 101, 101, 0.1);
+            padding: 1.2rem;
+            border-radius: 10px;
+            border-left: 5px solid var(--error);
+            animation: shake 0.6s ease;
+            font-weight: 500;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        
+        .success-animation {
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+        
+        .checkmark {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: block;
+            stroke-width: 3;
+            stroke: #fff;
+            stroke-miterlimit: 10;
+            box-shadow: inset 0px 0px 0px var(--success);
+            animation: fill .6s ease-in-out .6s forwards, scale .3s ease-in-out .9s both;
+            margin: 0 auto;
+        }
+        
+        .checkmark-circle {
+            stroke-dasharray: 166;
+            stroke-dashoffset: 166;
+            stroke-width: 3;
+            stroke-miterlimit: 10;
+            stroke: var(--success);
+            fill: none;
+            animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+        }
+        
+        .checkmark-check {
+            transform-origin: 50% 50%;
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+        }
+        
+        @keyframes stroke {
+            100% { stroke-dashoffset: 0; }
+        }
+        
+        @keyframes scale {
+            0%, 100% { transform: none; }
+            50% { transform: scale3d(1.1, 1.1, 1); }
+        }
+        
+        @keyframes fill {
+            100% { box-shadow: inset 0px 0px 0px 40px var(--success); }
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 4rem;
+            color: var(--gray);
+            font-size: 0.95rem;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .url-indicator {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            background: rgba(72, 187, 120, 0.15);
+            color: var(--success);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem 1rem;
+            }
+            
+            .logo {
+                font-size: 2.2rem;
+            }
+            
+            .scanner-card {
+                padding: 1.8rem;
+            }
+            
+            .upload-area {
+                padding: 2rem 1rem;
+            }
+            
+            .result-title {
+                font-size: 1.7rem;
+            }
+            
+            .btn {
+                padding: 0.9rem 1.8rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="logo">By Danz Barcode</h1>
+            <p class="tagline">Upload any image containing a barcode and instantly visit its destination</p>
+        </header>
+        
+        <div class="scanner-card">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">📷</div>
+                <div class="upload-text">Drag & drop your image here</div>
+                <div class="upload-hint">Supports JPEG, PNG, WEBP formats with barcodes</div>
+                <input type="file" id="fileInput" accept="image/*">
+            </div>
+            
+            <div class="preview-container" id="previewContainer">
+                <img id="imagePreview" alt="Preview">
+            </div>
+            
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Scanning barcode...</p>
+            </div>
+            
+            <button class="btn btn-scan" id="scanBtn">
+                <span>Scan Barcode</span>
+            </button>
+            
+            <div class="error-message" id="errorMessage">
+                No barcode detected. Please try with a clearer image.
+            </div>
+        </div>
+        
+        <div class="result-container" id="resultContainer">
+            <h2 class="result-title">Barcode Found!</h2>
+            <div class="success-animation">
+                <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                    <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+                    <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                </svg>
+            </div>
+            <div class="barcode-value" id="barcodeValue"></div>
+            <div id="urlIndicator" class="url-indicator">Valid URL detected</div>
+            <p>We've successfully scanned the barcode from your image.</p>
+            <button class="btn btn-visit" id="visitBtn">
+                <span>Visit Destination →</span>
+            </button>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© <span id="currentYear"></span> By Danz Barcode. All rights reserved.</p>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current year
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+            const previewContainer = document.getElementById('previewContainer');
+            const imagePreview = document.getElementById('imagePreview');
+            const scanBtn = document.getElementById('scanBtn');
+            const loading = document.getElementById('loading');
+            const errorMessage = document.getElementById('errorMessage');
+            const resultContainer = document.getElementById('resultContainer');
+            const barcodeValue = document.getElementById('barcodeValue');
+            const visitBtn = document.getElementById('visitBtn');
+            const urlIndicator = document.getElementById('urlIndicator');
+            
+            let scannedBarcode = null;
+            let isUrlValid = false;
+            
+            // Handle drag and drop
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.classList.add('active');
+            });
+            
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.classList.remove('active');
+            });
+            
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('active');
+                
+                if (e.dataTransfer.files.length) {
+                    fileInput.files = e.dataTransfer.files;
+                    handleFileUpload(e.dataTransfer.files[0]);
+                }
+            });
+            
+            // Handle click to browse
+            uploadArea.addEventListener('click', () => {
+                fileInput.click();
+            });
+            
+            // Handle file selection
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files.length) {
+                    handleFileUpload(e.target.files[0]);
+                }
+            });
+            
+            // Handle scan button
+            scanBtn.addEventListener('click', scanBarcode);
+            
+            // Handle visit button - now navigates directly to the URL
+            visitBtn.addEventListener('click', () => {
+                if (scannedBarcode && isUrlValid) {
+                    // Navigate directly to the URL
+                    window.location.href = scannedBarcode;
+                } else if (scannedBarcode) {
+                    // If it's not a valid URL, search Google as fallback
+                    window.location.href = `https://www.google.com/search?q=${encodeURIComponent(scannedBarcode)}`;
+                }
+            });
+            
+            function handleFileUpload(file) {
+                // Check if file is an image
+                if (!file.type.match('image.*')) {
+                    showError('Please upload an image file (JPEG, PNG, etc.)');
+                    return;
+                }
+                
+                // Reset previous states
+                previewContainer.style.display = 'none';
+                scanBtn.style.display = 'none';
+                errorMessage.style.display = 'none';
+                resultContainer.style.display = 'none';
+                urlIndicator.style.display = 'none';
+                
+                // Create preview
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    imagePreview.src = e.target.result;
+                    previewContainer.style.display = 'block';
+                    scanBtn.style.display = 'flex';
+                    
+                    // Auto focus on scan button
+                    setTimeout(() => {
+                        scanBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 300);
+                };
+                reader.readAsDataURL(file);
+            }
+            
+            function isValidUrl(string) {
+                try {
+                    new URL(string);
+                    return true;
+                } catch (_) {
+                    return false;  
+                }
+            }
+            
+            async function scanBarcode() {
+                // Check if browser supports BarcodeDetector API
+                if (!('BarcodeDetector' in window)) {
+                    showError('Your browser does not support barcode scanning. Try Chrome or Edge.');
+                    return;
+                }
+                
+                loading.style.display = 'block';
+                scanBtn.style.display = 'none';
+                errorMessage.style.display = 'none';
+                
+                try {
+                    // Create new barcode detector
+                    const barcodeDetector = new BarcodeDetector({
+                        formats: [
+                            'aztec', 'code_128', 'code_39', 'code_93', 
+                            'codabar', 'data_matrix', 'ean_13', 'ean_8', 
+                            'itf', 'pdf417', 'qr_code', 'upc_a', 'upc_e'
+                        ]
+                    });
+                    
+                    // Detect barcodes in the image
+                    const barcodes = await barcodeDetector.detect(imagePreview);
+                    
+                    if (barcodes.length > 0) {
+                        // Get the first detected barcode
+                        scannedBarcode = barcodes[0].rawValue;
+                        barcodeValue.textContent = scannedBarcode;
+                        
+                        // Check if the barcode is a valid URL
+                        isUrlValid = isValidUrl(scannedBarcode);
+                        
+                        // Show URL indicator if valid
+                        if (isUrlValid) {
+                            urlIndicator.style.display = 'block';
+                        } else {
+                            urlIndicator.style.display = 'none';
+                        }
+                        
+                        // Show success with animation
+                        loading.style.display = 'none';
+                        resultContainer.style.display = 'block';
+                        
+                        // Auto-scroll to results
+                        setTimeout(() => {
+                            resultContainer.scrollIntoView({ behavior: 'smooth' });
+                        }, 300);
+                    } else {
+                        showError('No barcode detected. Try with a clearer image.');
+                    }
+                } catch (error) {
+                    console.error('Barcode detection error:', error);
+                    showError('Error scanning barcode. Please try again.');
+                } finally {
+                    loading.style.display = 'none';
+                }
+            }
+            
+            function showError(message) {
+                errorMessage.textContent = message || 'An error occurred during scanning.';
+                errorMessage.style.display = 'block';
+                scanBtn.style.display = 'flex';
+                
+                // Shake animation for error
+                errorMessage.style.animation = 'none';
+                setTimeout(() => {
+                    errorMessage.style.animation = 'shake 0.6s ease';
+                }, 10);
+            }
+        });
+    </script>
+</body>
+</html>
